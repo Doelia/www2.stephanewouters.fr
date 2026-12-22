@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Polymood : ton carnet d’humeur, domaine par domaine</title>
+    <meta name="description" content="Note chaque soir comment vont les domaines de ta vie, en moins d’une minute, et regarde ce qui change avec le temps. Bientôt sur iPhone.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www2.stephanewouters.fr/polymood/">
+    <meta property="og:title" content="Polymood">
+    <meta property="og:description" content="Ton carnet d’humeur, domaine par domaine. Bientôt sur iPhone.">
+    <meta property="og:image" content="https://www2.stephanewouters.fr/polymood/paysage.jpg">
+    <link rel="canonical" href="https://www2.stephanewouters.fr/polymood/">
+    <link rel="icon" href="icon.png?v=3">
+    <style>
+        @font-face { font-family: Fraunces; font-weight: 600; font-display: swap; src: url(fraunces-600.ttf) format("truetype"); }
+        @font-face { font-family: Fraunces; font-weight: 500; font-style: italic; font-display: swap; src: url(fraunces-500-italic.ttf) format("truetype"); }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f4ede3; color: #2b241f; font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
+        header { padding: 48px 20px 250px; background: radial-gradient(ellipse 480px 300px at 50% 260px, #f9efdfd9 35%, #f9efdf00), #f4ede3 url(paysage.jpg) center bottom / cover no-repeat; }
+        main { max-width: 1040px; margin: -190px auto 0; padding: 0 20px 48px; }
+        h1, h2, .points b { font-family: Fraunces, ui-serif, Georgia, serif; font-weight: 600; }
+        h1 { font-size: 52px; line-height: 1.1; margin: 14px 0 4px; }
+        h2 { font-size: 32px; line-height: 1.2; margin: 60px 0 10px; }
+        .tagline { font: italic 500 23px/1.3 Fraunces, ui-serif, Georgia, serif; color: #8c4526; margin: 0 0 14px; }
+        .lead { max-width: 540px; margin: 0 auto 22px; }
+        .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 8px 22px #2b241f2e; }
+        .soon { display: inline-block; padding: 13px 26px; border-radius: 999px; background: #2b241f; color: #fff; font-weight: 600; }
+        .shots { display: flex; justify-content: center; gap: 20px; }
+        .shots img { display: block; width: calc(25% - 15px); max-width: 230px; height: auto; border-radius: 32px; border: 6px solid #2b241f; box-shadow: 0 14px 34px #2b241f2e; }
+        .shots img:nth-child(even) { margin-top: 28px; margin-bottom: -28px; }
+        .faces { display: flex; justify-content: center; gap: 22px; list-style: none; margin: 24px 0 0; padding: 0; font-size: 15px; font-weight: 600; }
+        .faces span { display: block; width: 68px; height: 68px; margin: 0 auto 8px; padding: 6px; border-radius: 48% 52% 46% 54%; }
+        .faces li:nth-child(even) span { border-radius: 53% 47% 55% 45%; }
+        .faces svg { display: block; width: 100%; fill: none; stroke: #2b241f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .points { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 820px; margin: 56px auto 44px; text-align: left; }
+        .points div { background: #fffbf6; border: 1px solid #fffdf9; border-radius: 26px; padding: 20px 24px; box-shadow: 0 8px 16px #2b241f12; }
+        .points b { display: block; font-size: 21px; margin-bottom: 4px; }
+        footer { font-size: 14px; color: #6f6359; }
+        footer a { color: #974b29; }
+        @media (max-width: 760px) {
+            header { padding-top: 36px; }
+            h1 { font-size: 44px; }
+            h2 { font-size: 28px; }
+            .shots { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -20px; padding: 0 20px 30px; }
+            .shots img, .shots img:nth-child(even) { flex: none; width: 220px; margin: 0; scroll-snap-align: center; }
+            h2 { margin-top: 36px; }
+            .faces { gap: 8px; font-size: 13px; }
+            .faces span { width: 54px; height: 54px; }
+            .points { grid-template-columns: 1fr; margin-top: 40px; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <img class="icon" src="icon.png?v=3" alt="">
+    <h1>Polymood</h1>
+    <p class="tagline">Ton carnet d’humeur, domaine par domaine</p>
+    <p class="lead">Le sommeil, le travail, les amis, la forme : tout ne va pas toujours au même rythme. Note chaque domaine en moins d’une minute par jour, et regarde ce qui change avec le temps.</p>
+    <span class="soon">Bientôt sur iPhone</span>
+</header>
+<main>
+    <div class="shots">
+        <img src="jour.jpg" width="601" height="1304" alt="La journée du jour, avec son humeur moyenne et le détail par domaine">
+        <img src="saisie.jpg" width="601" height="1304" alt="La saisie d’un domaine avec cinq visages">
+        <img src="carnet.jpg" width="601" height="1304" alt="Le carnet du mois, jour après jour">
+        <img src="tendances.jpg" width="601" height="1304" alt="Les tendances sur une année">
+    </div>
+
+    <h2>Cinq visages, pas de chiffres à choisir</h2>
+    <ul class="faces">
+        <li><span style="background:#DE7F6E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 8.6q1.6-.2 3.2-1.6M17.8 8.6q-1.6-.2-3.2-1.6M7.8 10.8v.4M16.2 10.8v.4"/><path d="M7.4 17.6q4.6-3.2 9.2 0"/></svg></span>Difficile</li>
+        <li><span style="background:#EDAA7C"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 9.6v.4M16.2 9.6v.4"/><path d="M7 17.2q5-2.4 10 0"/></svg></span>Bof</li>
+        <li><span style="background:#DDD3C1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 9.4v.4M16.2 9.4v.4"/><path d="M7 16.2h10"/></svg></span>Ça va</li>
+        <li><span style="background:#AFCF8E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 9.2v.4M16.2 9.2v.4"/><path d="M6.8 14.6q5.2 4 10.4 0"/></svg></span>Bien</li>
+        <li><span style="background:#6DB07A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 10q1.4-1.8 2.8 0M14.8 10q1.4-1.8 2.8 0"/><path d="M6 14q6 6.6 12 0"/></svg></span>Très bien</li>
+    </ul>
+
+    <div class="points">
+        <div><b>Tes domaines, pas les nôtres</b>Choisis parmi 75 domaines, ou crée les tiens. Tu peux en changer à tout moment.</div>
+        <div><b>Un carnet, pas un formulaire</b>Ajoute quelques mots à un domaine ou une note à ta journée, seulement quand tu en as envie.</div>
+        <div><b>Du recul</b>Semaine, mois ou année : suis ta moyenne et l’évolution de chaque domaine.</div>
+        <div><b>Sur ton téléphone</b>Pas de compte, pas de publicité. Une sauvegarde en ligne existe, elle reste désactivée tant que tu ne l’actives pas.</div>
+    </div>
+
+    <footer>
+        <a href="privacy.html">Politique de confidentialité</a> - <a href="support.html">Aide et contact</a>
+    </footer>
+</main>
+</body>
+</html>
