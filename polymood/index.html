@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Polymood : un suivi d’humeur pour chaque partie de la vie</title>
-    <meta name="description" content="Quand ça ne va pas, tout ne va pas mal. Noter chaque partie de la vie, pour voir aussi ce qui va bien. Bientôt sur iPhone.">
+    <meta name="description" content="Y voir plus clair, jour après jour. Noter chaque partie de la vie, pour voir aussi ce qui va bien. Bientôt sur iPhone.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www2.stephanewouters.fr/polymood/">
-    <meta property="og:title" content="Polymood : quand ça ne va pas, tout ne va pas mal">
+    <meta property="og:title" content="Polymood : y voir plus clair, jour après jour">
     <meta property="og:description" content="Noter chaque partie de la vie, pour voir aussi ce qui va bien. Bientôt sur iPhone.">
     <meta property="og:image" content="https://www2.stephanewouters.fr/polymood/paysage.jpg">
     <link rel="canonical" href="https://www2.stephanewouters.fr/polymood/">
@@ -17,30 +17,26 @@
         @font-face { font-family: Fraunces; font-weight: 500; font-style: italic; font-display: swap; src: url(fraunces-500-italic.ttf) format("truetype"); }
         * { box-sizing: border-box; }
         body { margin: 0; background: #f4ede3; color: #2b241f; font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
-        header { padding: 48px 20px 330px; background: radial-gradient(ellipse 480px 300px at 50% 240px, #f9efdfd9 35%, #f9efdf00), #f4ede3 url(paysage.jpg) center bottom / cover no-repeat; }
-        main { max-width: 1040px; margin: -280px auto 0; padding: 0 20px 48px; }
-        h1, h2 { font-family: Fraunces, ui-serif, Georgia, serif; font-weight: 600; }
-        h1 { font-size: 52px; line-height: 1.1; margin: 14px 0 4px; }
-        h2 { font-size: 30px; line-height: 1.2; margin: 0 0 4px; }
+        header { padding: 48px 20px 250px; background: radial-gradient(ellipse 480px 300px at 50% 240px, #f9efdfd9 35%, #f9efdf00), #f4ede3 url(paysage.jpg) center bottom / cover no-repeat; }
+        main { max-width: 1040px; margin: -200px auto 0; padding: 0 20px 48px; }
+        h1 { font: 600 52px/1.1 Fraunces, ui-serif, Georgia, serif; margin: 14px 0 4px; }
         p { text-wrap: balance; }
         .tagline { font: italic 500 25px/1.3 Fraunces, ui-serif, Georgia, serif; color: #8c4526; margin: 0 0 10px; }
         .lead { margin: 0 auto 22px; }
         .icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 8px 22px #2b241f2e; }
         .soon { display: inline-block; padding: 13px 26px; border-radius: 999px; background: #2b241f; color: #fff; font-weight: 600; }
-        .phone { display: block; width: 290px; max-width: 82%; height: auto; margin: 0 auto; border: 7px solid #2b241f; border-radius: 42px; box-shadow: 0 16px 38px #2b241f33; }
-        .panels { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin: 64px 0 44px; }
-        .panel { height: 580px; padding: 38px 20px 0; border-radius: 36px; overflow: hidden; }
-        .panel p { margin: 0 0 26px; color: #2b241fc7; }
+        .shots { display: flex; justify-content: center; gap: 22px; margin-bottom: 52px; }
+        figure { flex: 1 1 0; min-width: 0; max-width: 234px; margin: 0; }
+        figure img { display: block; width: 100%; height: auto; border: 6px solid #2b241f; border-radius: 34px; box-shadow: 0 14px 34px #2b241f2e; }
+        figcaption { margin-top: 18px; font-size: 15px; line-height: 1.4; color: #5d5148; text-wrap: balance; }
         footer { font-size: 14px; color: #6f6359; }
-        footer p { font-size: 17px; margin: 0 0 18px; color: #2b241f; }
+        footer p { font-size: 16px; margin: 0 0 14px; color: #2b241f; }
         footer a { color: #974b29; }
         @media (max-width: 760px) {
             header { padding-top: 36px; }
             h1 { font-size: 44px; }
-            h2 { font-size: 27px; }
-            .phone { width: 270px; }
-            .panels { grid-template-columns: 1fr; gap: 16px; margin: 44px 0 36px; }
-            .panel { height: 535px; padding-top: 32px; }
+            .shots { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin: 0 -20px 20px; padding: 0 20px 20px; }
+            figure { flex: none; width: 230px; scroll-snap-align: center; }
         }
     </style>
 </head>
@@ -48,38 +44,32 @@
 <header>
     <img class="icon" src="icon.png?v=3" alt="">
     <h1>Polymood</h1>
-    <p class="tagline">Quand ça ne va pas, tout ne va pas mal</p>
+    <p class="tagline">Y voir plus clair, jour après jour</p>
     <p class="lead">Noter chaque partie de la vie, pour voir aussi ce qui va bien.</p>
     <span class="soon">Bientôt sur iPhone</span>
 </header>
 <main>
-    <img class="phone" src="jour.jpg" width="601" height="1304" alt="La journée, avec sa moyenne et le détail par domaine">
-
-    <div class="panels">
-        <section class="panel" style="background: #dce5d3">
-            <h2>Un domaine à la fois</h2>
-            <p>Cinq niveaux, et un mot si besoin.</p>
-            <img class="phone" src="saisie.jpg" width="601" height="1304" alt="La saisie d’un domaine">
-        </section>
-        <section class="panel" style="background: #f1dcc8">
-            <h2>75 domaines</h2>
-            <p>Et d’autres à créer.</p>
-            <img class="phone" src="domaines.jpg" width="601" height="1304" alt="Le choix des domaines">
-        </section>
-        <section class="panel" style="background: #e3ddea">
-            <h2>Tendances</h2>
-            <p>Par semaine, par mois ou par année.</p>
-            <img class="phone" src="tendances.jpg" width="601" height="1304" alt="Les tendances sur une année">
-        </section>
-        <section class="panel" style="background: #efe0c4">
-            <h2>Carnet</h2>
-            <p>Toutes les journées, mois par mois.</p>
-            <img class="phone" src="carnet.jpg" width="601" height="1304" alt="Le carnet du mois">
-        </section>
+    <div class="shots">
+        <figure>
+            <img src="jour.jpg" width="601" height="1304" alt="La journée, avec sa moyenne et le détail par domaine">
+            <figcaption>La journée, domaine par domaine</figcaption>
+        </figure>
+        <figure>
+            <img src="saisie.jpg" width="601" height="1304" alt="La saisie d’un domaine">
+            <figcaption>Cinq niveaux, et un mot si besoin</figcaption>
+        </figure>
+        <figure>
+            <img src="carnet.jpg" width="601" height="1304" alt="Le carnet du mois">
+            <figcaption>Les journées passées, mois par mois</figcaption>
+        </figure>
+        <figure>
+            <img src="tendances.jpg" width="601" height="1304" alt="Les tendances sur une année">
+            <figcaption>Les tendances, par semaine, mois ou année</figcaption>
+        </figure>
     </div>
 
     <footer>
-        <p>Sans compte, sans publicité. Sauvegarde en ligne facultative.</p>
+        <p>75 domaines au choix, et d’autres à créer. Sans compte, sans publicité.</p>
         <a href="privacy.html">Politique de confidentialité</a> - <a href="support.html">Aide et contact</a>
     </footer>
 </main>
