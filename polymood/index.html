@@ -16,7 +16,7 @@
         @font-face { font-family: Fraunces; font-weight: 600; font-display: swap; src: url(fraunces-600.ttf) format("truetype"); }
         @font-face { font-family: Fraunces; font-weight: 500; font-style: italic; font-display: swap; src: url(fraunces-500-italic.ttf) format("truetype"); }
         * { box-sizing: border-box; }
-        body { margin: 0; background: #f4ede3; color: #2b241f; font: 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
+        body { overflow-x: clip; margin: 0; background: #f4ede3; color: #2b241f; font: 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
         main { position: relative; overflow: hidden; padding: 56px 20px 90px; background: #f6ecd9 url(paysage.jpg) center bottom / max(100%, 1180px) auto no-repeat; }
         main::before { content: ""; position: absolute; inset: 0 0 auto; height: 420px; background: linear-gradient(#f6ecd9 40%, #f6ecd900); }
         main > * { position: relative; }
@@ -43,22 +43,16 @@
         .about .idea { font: 600 34px/1.3 Fraunces, ui-serif, Georgia, serif; letter-spacing: -.01em; max-width: 700px; margin: 0 auto; }
         .wave { width: 74px; margin: 20px 0 14px; fill: none; stroke: #b8643e; stroke-width: 2.4; stroke-linecap: round; }
         .about .more { max-width: 620px; margin: 0 auto 38px; color: #5d5148; }
-        .about i, .about b { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 14px; }
-        .about b { width: 44px; height: 44px; border-radius: 48% 52% 46% 54%; color: #2b241f; }
-        .about i svg { width: 24px; height: 24px; }
-        .about b svg { width: 36px; height: 36px; }
-        .about i svg, .about b svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-        .card { max-width: 760px; margin: 0 auto 72px; padding: 26px 34px 16px; background: #fffaf3; border: 1px solid #fffdf9; border-radius: 34px; box-shadow: 0 18px 40px #2b241f1f; text-align: left; }
-        .date { font: 600 24px/1.2 Fraunces, ui-serif, Georgia, serif; margin: 0 0 8px; }
-        .day { display: grid; grid-template-columns: 1fr 1fr; column-gap: 44px; list-style: none; margin: 0; padding: 0; }
-        .day li { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-top: 1px solid #2b241f14; }
-        .day span { flex: 1; min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.25; }
-        .day small { display: block; font-size: 14px; font-weight: 400; color: #7a6e64; }
-        dl { display: flex; flex-wrap: wrap; justify-content: center; gap: 44px 20px; margin: 0; }
-        dl div { width: 270px; text-wrap: balance; }
-        dt { white-space: nowrap; font: 600 20px/1.25 Fraunces, ui-serif, Georgia, serif; color: #8c4526; }
-        dt::after { content: ""; display: block; width: 46px; height: 11px; margin: 8px auto 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 12'%3E%3Cpath d='M2 6c6-5 10 3 16 0s10-5 16 0 10 3 16 0' fill='none' stroke='%23b8643e' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
-        dd { margin: 0; color: #5d5148; font-size: 17px; line-height: 1.45; }
+        .slider { position: relative; margin: 0 calc(50% - 50vw); }
+        .slides { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; margin: 0; padding: 10px max(24px, calc(50vw - 570px)) 44px; scroll-padding: 0 max(24px, calc(50vw - 570px)); }
+        .slides::-webkit-scrollbar { display: none; }
+        .slides li { flex: none; width: 270px; scroll-snap-align: start; }
+        .slides img { display: block; width: 100%; height: auto; border-radius: 30px; box-shadow: 0 12px 26px #2b241f24; }
+        .slider button { position: absolute; top: calc(50% - 43px); display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; background: #fffaf3; color: #2b241f; box-shadow: 0 6px 18px #2b241f33; cursor: pointer; transition: opacity .2s; }
+        .slider button:disabled { opacity: 0; pointer-events: none; }
+        .slider button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .prev { left: max(12px, calc(50vw - 610px)); }
+        .next { right: max(12px, calc(50vw - 610px)); }
         footer { padding: 300px 20px 44px; font-size: 14px; color: #6f6359; background: linear-gradient(#f4ede3, #f4ede300 130px), url(nuit.jpg) center 100% / max(100%, 760px) auto no-repeat; }
         footer p { font-size: 17px; margin: 0 0 14px; color: #2b241f; }
         footer a { color: #974b29; }
@@ -71,12 +65,11 @@
             .left { transform: translate(-62%, 9%) rotate(-8deg) scale(.84); }
             .right { transform: translate(62%, 9%) rotate(8deg) scale(.84); }
             .faces .g1, .faces .g2, .faces .g5 { display: none; }
-            .about { padding-bottom: 40px; }
+            .about { padding-bottom: 10px; }
+            .slides { gap: 14px; }
+            .slides li { width: 72vw; max-width: 290px; scroll-snap-align: center; }
+            .slider button { display: none; }
             .about .idea { font-size: 27px; }
-            .card { padding: 22px 20px 10px; margin-bottom: 52px; border-radius: 28px; }
-            .day { grid-template-columns: 1fr; }
-            dl { gap: 34px; }
-            dl div { width: 100%; }
             footer { padding-top: 330px; }
         }
     </style>
@@ -105,27 +98,38 @@
     <p class="idea">Une journée peut être difficile au travail et très bonne entre amis. Polymood garde les deux.</p>
     <svg class="wave" viewBox="0 0 52 12" aria-hidden="true"><path d="M2 6c6-5 10 3 16 0s10-5 16 0 10 3 16 0"/></svg>
     <p class="more">Chaque partie de la vie a sa propre note. Au fil des mois, on voit ce qui va et ce qui coince.</p>
-    <div class="card">
-    <p class="date">Jeudi 17 décembre</p>
-    <ul class="day" aria-label="Exemple de journée">
-        <li><i style="color: #5C78B8; background: #5C78B82b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg></i><span>Vie professionnelle<small>Difficile</small></span><b style="background: #DE7F6E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 8.6q1.6-.2 3.2-1.6M17.8 8.6q-1.6-.2-3.2-1.6M7.8 10.8v.4M16.2 10.8v.4"/><path d="M7.4 17.6q4.6-3.2 9.2 0"/></svg></b></li>
-        <li><i style="color: #D88E4C; background: #D88E4C2b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v8H9l-3 3v-3H4zM15 9h5v8h-2v3l-3-3h-4v-2"/></svg></i><span>Vie sociale<small>Très bien</small></span><b style="background: #6DB07A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 10q1.4-1.8 2.8 0M14.8 10q1.4-1.8 2.8 0"/><path d="M6 14q6 6.6 12 0"/></svg></b></li>
-        <li><i style="color: #D47F9B; background: #D47F9B2b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i><span>Vie sentimentale<small>Bien</small></span><b style="background: #AFCF8E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 9.2v.4M16.2 9.2v.4"/><path d="M6.8 14.6q5.2 4 10.4 0"/></svg></b></li>
-        <li><i style="color: #8576C9; background: #8576C92b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></i><span>Sommeil<small>Bof</small></span><b style="background: #EDAA7C"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 9.6v.4M16.2 9.6v.4"/><path d="M7 17.2q5-2.4 10 0"/></svg></b></li>
-        <li><i style="color: #C29B36; background: #C29B362b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.5 1.6L15 13H9l-1.5 1.6A3 3 0 0 1 2 13v-1a4 4 0 0 1 4-4zM7 10v4M5 12h4M16 11h.01M18 13h.01"/></svg></i><span>Loisirs<small>Très bien</small></span><b style="background: #6DB07A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 10q1.4-1.8 2.8 0M14.8 10q1.4-1.8 2.8 0"/><path d="M6 14q6 6.6 12 0"/></svg></b></li>
-        <li><i style="color: #B08E62; background: #B08E622b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M4 8l4-4M16 20l4-4M2 10l2-2M20 14l2 2M8 4l2-2M14 22l2-2"/></svg></i><span>Forme physique<small>Bien</small></span><b style="background: #AFCF8E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 9.2v.4M16.2 9.2v.4"/><path d="M6.8 14.6q5.2 4 10.4 0"/></svg></b></li>
+    <div class="slider">
+    <ul class="slides" tabindex="0" aria-label="Captures de l’app">
+        <li><img src="slides/1.jpg?v=635c9b81" width="720" height="1565" loading="lazy" alt="Y voir plus clair, jour après jour. Une minute par jour suffit."></li>
+        <li><img src="slides/2.jpg?v=635c9b81" width="720" height="1565" loading="lazy" alt="Quand ça ne va pas, tout ne va pas mal. Noter chaque partie de la vie, et retenir aussi ce qui va bien."></li>
+        <li><img src="slides/3.jpg?v=635c9b81" width="720" height="1565" loading="lazy" alt="Noter ce qui compte vraiment. Plus de 70 domaines, des amis au jardinage. Et d’autres à créer."></li>
+        <li><img src="slides/4.jpg?v=635c9b81" width="720" height="1565" loading="lazy" alt="Un domaine à la fois. Un niveau, et un mot si besoin."></li>
+        <li><img src="slides/5.jpg?v=635c9b81" width="720" height="1565" loading="lazy" alt="Ce qui va, ce qui coince. La moyenne de chaque domaine, côte à côte."></li>
+        <li><img src="slides/6.jpg?v=635c9b81" width="720" height="1565" loading="lazy" alt="Une courbe par domaine. Les périodes difficiles se repèrent vite."></li>
+        <li><img src="slides/7.jpg?v=635c9b81" width="720" height="1565" loading="lazy" alt="Des journées à relire. Les niveaux et les notes, mois par mois."></li>
+        <li><img src="slides/8.jpg?v=635c9b81" width="720" height="1565" loading="lazy" alt="Sans compte, sans publicité. Sur le téléphone, avec une copie privée dans le cloud en option."></li>
     </ul>
+    <button class="prev" type="button" aria-label="Captures précédentes" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="next" type="button" aria-label="Captures suivantes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <dl>
-        <div><dt>Une minute par jour</dt><dd>Un niveau par domaine, et un mot si besoin.</dd></div>
-        <div><dt>75 domaines</dt><dd>Des amis au jardinage. Et d’autres à créer.</dd></div>
-        <div><dt>Une courbe par domaine</dt><dd>Les périodes difficiles se repèrent vite.</dd></div>
-        <div><dt>Des journées à relire</dt><dd>Les niveaux et les notes, mois par mois.</dd></div>
-        <div><dt>Sans compte, sans publicité</dt><dd>Sur le téléphone, avec une copie privée dans le cloud en option.</dd></div>
-    </dl>
 </section>
 <footer>
     <a href="privacy.html">Politique de confidentialité</a> - <a href="support.html">Aide et contact</a>
 </footer>
+<script>
+    const slides = document.querySelector('.slides');
+    const prev = document.querySelector('.prev');
+    const next = document.querySelector('.next');
+    const move = direction => slides.scrollBy({left: direction * 580, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    const refresh = () => {
+        prev.disabled = slides.scrollLeft < 8;
+        next.disabled = slides.scrollLeft > slides.scrollWidth - slides.clientWidth - 8;
+    };
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    slides.addEventListener('scroll', refresh, {passive: true});
+    addEventListener('resize', refresh);
+    refresh();
+</script>
 </body>
 </html>
