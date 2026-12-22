@@ -40,14 +40,25 @@
         .faces .g3 { left: 29.5%; top: 88%; rotate: -5deg; }
         .faces .g4 { right: 28%; top: 86%; rotate: 9deg; }
         .faces .g5 { right: 3%; top: 2%; rotate: -8deg; }
-        .about { max-width: 760px; margin: 0 auto; padding: 20px 24px 30px; text-align: left; }
-        .about .idea { font: 500 31px/1.35 Fraunces, ui-serif, Georgia, serif; font-weight: 600; letter-spacing: -.01em; margin: 0 0 18px; text-align: center; }
-        .about .more { max-width: 620px; margin: 0 auto 48px; text-align: center; color: #5d5148; }
-        dl { margin: 0; }
-        dl div { display: grid; grid-template-columns: 230px 1fr; gap: 28px; padding: 22px 0; border-top: 1px solid #2b241f1f; }
-        dt { font: 600 21px/1.3 Fraunces, ui-serif, Georgia, serif; }
+        .about { max-width: 900px; margin: 0 auto; padding: 24px 24px 70px; }
+        .about .idea { font: 600 34px/1.3 Fraunces, ui-serif, Georgia, serif; letter-spacing: -.01em; max-width: 700px; margin: 0 auto; }
+        .wave { width: 74px; margin: 20px 0 14px; fill: none; stroke: #b8643e; stroke-width: 2.4; stroke-linecap: round; }
+        .about .more { max-width: 620px; margin: 0 auto 38px; color: #5d5148; }
+        .about i, .about b { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 14px; }
+        .about b { width: 44px; height: 44px; border-radius: 48% 52% 46% 54%; color: #2b241f; }
+        .about i svg { width: 24px; height: 24px; }
+        .about b svg { width: 36px; height: 36px; }
+        .about i svg, .about b svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+        .day { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; list-style: none; margin: 0 0 64px; padding: 0; text-align: left; }
+        .day li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #fffaf3; border: 1px solid #fffdf9; border-radius: 24px; box-shadow: 0 8px 18px #2b241f14; }
+        .day span { flex: 1; min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.25; }
+        .day small { display: block; font-size: 14px; font-weight: 400; color: #7a6e64; }
+        dl { max-width: 780px; margin: 0 auto; text-align: left; }
+        dl div { display: grid; grid-template-columns: 46px 210px 1fr; align-items: center; gap: 20px; padding: 20px 0; }
+        dl div + div { border-top: 1.5px dashed #2b241f26; }
+        dt { font: 600 21px/1.25 Fraunces, ui-serif, Georgia, serif; }
         dd { margin: 0; color: #5d5148; font-size: 17px; }
-        footer { padding: 26px 20px 48px; font-size: 14px; color: #6f6359; }
+        footer { padding: 300px 20px 44px; font-size: 14px; color: #6f6359; background: linear-gradient(#f4ede3, #f4ede300 130px), url(nuit.jpg) center 100% / max(100%, 760px) auto no-repeat; }
         footer p { font-size: 17px; margin: 0 0 14px; color: #2b241f; }
         footer a { color: #974b29; }
         @media (max-width: 1000px) { .scene { --w: 240px; } }
@@ -59,8 +70,12 @@
             .left { transform: translate(-62%, 9%) rotate(-8deg) scale(.84); }
             .right { transform: translate(62%, 9%) rotate(8deg) scale(.84); }
             .faces .g1, .faces .g2, .faces .g5 { display: none; }
-            .about .idea { font-size: 25px; }
-            dl div { grid-template-columns: 1fr; gap: 4px; padding: 18px 0; }
+            .about { padding-bottom: 40px; }
+            .about .idea { font-size: 27px; }
+            .day { grid-template-columns: 1fr; gap: 10px; margin-bottom: 44px; }
+            dl div { grid-template-columns: 46px 1fr; gap: 6px 16px; }
+            dd { grid-column: 2; }
+            footer { padding-top: 330px; }
         }
     </style>
 </head>
@@ -87,13 +102,22 @@
 </main>
 <section class="about">
     <p class="idea">Une journée peut être difficile au travail et très bonne entre amis. Avec une seule note, ça ne se voit pas. Polymood garde les deux.</p>
+    <svg class="wave" viewBox="0 0 52 12" aria-hidden="true"><path d="M2 6c6-5 10 3 16 0s10-5 16 0 10 3 16 0"/></svg>
     <p class="more">Chaque partie de la vie a sa propre note : vie sentimentale, famille, vie professionnelle, loisirs, sommeil, forme physique… Les mauvais jours, on voit aussi ce qui va. Et avec le temps, la trace aide à y voir plus clair.</p>
+    <ul class="day" aria-label="Exemple de journée">
+        <li><i style="color: #5C78B8; background: #5C78B82b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg></i><span>Vie professionnelle<small>Difficile</small></span><b style="background: #DE7F6E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 8.6q1.6-.2 3.2-1.6M17.8 8.6q-1.6-.2-3.2-1.6M7.8 10.8v.4M16.2 10.8v.4"/><path d="M7.4 17.6q4.6-3.2 9.2 0"/></svg></b></li>
+        <li><i style="color: #D88E4C; background: #D88E4C2b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v8H9l-3 3v-3H4zM15 9h5v8h-2v3l-3-3h-4v-2"/></svg></i><span>Vie sociale<small>Très bien</small></span><b style="background: #6DB07A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 10q1.4-1.8 2.8 0M14.8 10q1.4-1.8 2.8 0"/><path d="M6 14q6 6.6 12 0"/></svg></b></li>
+        <li><i style="color: #D47F9B; background: #D47F9B2b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i><span>Vie sentimentale<small>Bien</small></span><b style="background: #AFCF8E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 9.2v.4M16.2 9.2v.4"/><path d="M6.8 14.6q5.2 4 10.4 0"/></svg></b></li>
+        <li><i style="color: #8576C9; background: #8576C92b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></i><span>Sommeil<small>Bof</small></span><b style="background: #EDAA7C"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 9.6v.4M16.2 9.6v.4"/><path d="M7 17.2q5-2.4 10 0"/></svg></b></li>
+        <li><i style="color: #C29B36; background: #C29B362b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.5 1.6L15 13H9l-1.5 1.6A3 3 0 0 1 2 13v-1a4 4 0 0 1 4-4zM7 10v4M5 12h4M16 11h.01M18 13h.01"/></svg></i><span>Loisirs<small>Très bien</small></span><b style="background: #6DB07A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 10q1.4-1.8 2.8 0M14.8 10q1.4-1.8 2.8 0"/><path d="M6 14q6 6.6 12 0"/></svg></b></li>
+        <li><i style="color: #B08E62; background: #B08E622b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M4 8l4-4M16 20l4-4M2 10l2-2M20 14l2 2M8 4l2-2M14 22l2-2"/></svg></i><span>Forme physique<small>Bien</small></span><b style="background: #AFCF8E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 9.2v.4M16.2 9.2v.4"/><path d="M6.8 14.6q5.2 4 10.4 0"/></svg></b></li>
+    </ul>
     <dl>
-        <div><dt>Une minute par jour</dt><dd>Un écran par domaine, cinq niveaux, de difficile à très bien, et une note écrite si besoin. Rien n’est obligatoire.</dd></div>
-        <div><dt>75 domaines</dt><dd>Des amis au jardinage. On peut aussi créer les siens, avec une icône et une couleur.</dd></div>
-        <div><dt>Une courbe par domaine</dt><dd>Par semaine, par mois ou par année. Quand la moyenne baisse, on voit quel domaine est en cause.</dd></div>
-        <div><dt>Un carnet</dt><dd>Toutes les journées et toutes les notes, mois par mois. Les jours oubliés peuvent être remplis plus tard.</dd></div>
-        <div><dt>Données privées</dt><dd>Pas de compte, pas de publicité. Les données sont enregistrées sur le téléphone, avec verrouillage Face ID possible. Une copie privée dans le cloud peut être activée.</dd></div>
+        <div><i style="color: #D88E4C; background: #D88E4C2b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg></i><dt>Une minute par jour</dt><dd>Un écran par domaine, cinq niveaux, de difficile à très bien, et une note écrite si besoin. Rien n’est obligatoire.</dd></div>
+        <div><i style="color: #6F9F68; background: #6F9F682b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/></svg></i><dt>75 domaines</dt><dd>Des amis au jardinage. On peut aussi créer les siens, avec une icône et une couleur.</dd></div>
+        <div><i style="color: #8576C9; background: #8576C92b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-6"/></svg></i><dt>Une courbe par domaine</dt><dd>Par semaine, par mois ou par année. Quand la moyenne baisse, on voit quel domaine est en cause.</dd></div>
+        <div><i style="color: #C9714A; background: #C9714A2b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></i><dt>Un carnet</dt><dd>Toutes les journées et toutes les notes, mois par mois. Les jours oubliés peuvent être remplis plus tard.</dd></div>
+        <div><i style="color: #5C78B8; background: #5C78B82b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4"/></svg></i><dt>Données privées</dt><dd>Pas de compte, pas de publicité. Les données sont enregistrées sur le téléphone, avec verrouillage Face ID possible. Une copie privée dans le cloud peut être activée.</dd></div>
     </dl>
 </section>
 <footer>
