@@ -17,7 +17,7 @@
         @font-face { font-family: Fraunces; font-weight: 600; font-display: swap; src: url(fraunces-600.ttf) format("truetype"); }
         @font-face { font-family: Fraunces; font-weight: 500; font-style: italic; font-display: swap; src: url(fraunces-500-italic.ttf) format("truetype"); }
         * { box-sizing: border-box; }
-        body { overflow-x: clip; margin: 0; background: #f4ede3; color: #2b241f; font: 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
+        body { overflow-x: clip; margin: 0; background: #f5efe3; color: #2b241f; font: 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; }
         main { position: relative; overflow: hidden; padding: 56px 20px 34px; background: #f6ecd9 url(paysage.jpg) center bottom / max(100%, 1180px) auto no-repeat; }
         main::before { content: ""; position: absolute; inset: 0 0 auto; height: 420px; background: linear-gradient(#f6ecd9 40%, #f6ecd900); }
         main > * { position: relative; }
@@ -27,10 +27,6 @@
         .kind { font-weight: 600; margin: 0 0 24px; color: #6b5c50; }
         .tagline { font: italic 500 32px/1.2 Fraunces, ui-serif, Georgia, serif; color: #8c4526; margin: 0 0 28px; }
         .store { display: inline-block; padding: 14px 28px; text-decoration: none; border-radius: 999px; background: #2b241f; color: #fff; font-weight: 600; font-size: 17px; }
-        .about { max-width: 900px; margin: 0 auto; padding: 56px 24px 20px; }
-        .about .idea { font: 600 34px/1.3 Fraunces, ui-serif, Georgia, serif; letter-spacing: -.01em; max-width: 700px; margin: 0 auto; }
-        .wave { width: 74px; margin: 20px 0 14px; fill: none; stroke: #b8643e; stroke-width: 2.4; stroke-linecap: round; }
-        .about .more { max-width: 620px; margin: 0 auto; color: #5d5148; }
         .slider { --w: 300px; margin: 40px -20px 0; outline-offset: -4px; }
         .stage { position: relative; width: calc(var(--w) * 3.1); height: calc(var(--w) * 2.3); left: 50%; translate: -50% 0; }
         .slides { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
@@ -59,20 +55,17 @@
         .dots button::before { content: ""; width: 9px; height: 9px; border-radius: 48% 52% 46% 54%; background: #2b241f33; transition: background .3s, transform .3s; }
         .dots button[aria-current]::before { background: #b8643e; transform: scale(1.35); }
         @media (prefers-reduced-motion: reduce) { .phone, .captions p { transition: none; } }
-        footer { padding: clamp(300px, 33vw, 640px) 20px 44px; font-size: 14px; color: #6f6359; background: linear-gradient(#f4ede3, #f4ede300 130px), url(nuit.jpg) center 100% / max(100%, 760px) auto no-repeat; }
+        footer { padding: 22px 20px 34px; font-size: 14px; color: #6f6359; }
         footer p { font-size: 17px; margin: 0 0 14px; color: #2b241f; }
         footer a { color: #974b29; }
         @media (max-width: 760px) {
             main { padding: 40px 20px 26px; background-color: #f5efe3; background-size: auto 900px; background-position: center bottom 150px; }
             h1 { font-size: 50px; }
             .tagline { font-size: 28px; }
-            .about { padding: 40px 24px 0; }
             .slider { --w: 214px; --x: .7; margin-top: 34px; }
             .faces .g1, .faces .g2, .faces .g5 { display: none; }
             .captions strong { font-size: 24px; }
             .controls { gap: 6px; }
-            .about .idea { font-size: 27px; }
-            footer { padding-top: 330px; }
         }
     </style>
 </head>
@@ -120,11 +113,6 @@
     </div>
     </div>
 </main>
-<section class="about">
-    <p class="idea">Une journée peut être difficile au travail et très bonne entre amis. Polymood garde les deux.</p>
-    <svg class="wave" viewBox="0 0 52 12" aria-hidden="true"><path d="M2 6c6-5 10 3 16 0s10-5 16 0 10 3 16 0"/></svg>
-    <p class="more">Au fil des mois, on voit ce qui va et ce qui coince.</p>
-</section>
 <footer>
     <a href="privacy.html">Politique de confidentialité</a> - <a href="support.html">Aide et contact</a>
 </footer>
