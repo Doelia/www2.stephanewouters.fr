@@ -1,29 +1,149 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Progress Knight: Remastered</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress Knight: Remastered</title>
+<meta name="description" content="A life-sim incremental game in a medieval fantasy world, for iOS and Android. Now includes The Amber Age, a new expansion.">
+<meta name="theme-color" content="#2b242d">
+<meta property="og:title" content="Progress Knight: Remastered">
+<meta property="og:description" content="A life-sim incremental game in a medieval fantasy world. Now includes The Amber Age, a new expansion.">
+<meta property="og:image" content="https://www2.stephanewouters.fr/pk/playstore_1024x500.png">
+<meta property="og:url" content="https://www2.stephanewouters.fr/pk/">
+<link rel="icon" href="img/icon.webp">
+<style>
+@font-face{font-family:Lato;font-weight:400;font-display:swap;src:url(img/Lato-Regular.ttf)}
+@font-face{font-family:Lato;font-weight:900;font-display:swap;src:url(img/Lato-Black.ttf)}
+:root{color-scheme:dark;--bg:#2b242d;--dark:#1c171e;--ink:#fff;--soft:#cfc8d1;--gold:#f1ca6d;--green:#a2d55a}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Lato,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--gold)}
+a:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-weight:900;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,56px)}
+h2{font-size:clamp(30px,3.6vw,42px)}
+h3{font-size:21px}
+p{color:var(--soft);max-width:60ch}
+section,footer{padding:clamp(48px,7vw,96px) max(5vw,20px)}
+.in{max-width:1120px;margin:auto}
+.shot{border-radius:5.2%/2.55%;box-shadow:0 0 0 1px #57495b,0 18px 40px #0007;height:auto}
+.hero{padding-bottom:0;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.hero .text{padding-bottom:clamp(48px,7vw,96px)}
+.hero .icon{width:76px;border-radius:17px;margin-bottom:22px}
+.hero p{margin-top:18px;font-size:19px}
+.new{display:flex;gap:14px;align-items:center;margin-top:26px;padding:12px 18px 12px 12px;background:var(--dark);border:1px solid #8c7949;border-radius:12px;color:var(--ink);text-decoration:none;width:fit-content;line-height:1.35}
+.new:hover{border-color:var(--gold)}
+.new img{width:56px;border-radius:8px}
+.new b{display:block;color:var(--gold);font-weight:900}
+.stores{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.stores img{width:180px;height:auto}
+.pair{display:flex;gap:18px;align-items:flex-start;height:600px}
+.pair img{width:calc(50% - 9px)}
+.pair img+img{margin-top:64px}
+.base{background:var(--dark)}
+.base .in>p{margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:44px;padding:0;list-style:none}
+.steps h3{margin-top:22px}
+.steps p{margin-top:8px;font-size:16px}
+.amber{background:#3a2413}
+.amber .in{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.amber .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.amber .shot{box-shadow:0 0 0 1px #8a6432,0 18px 40px #0007}
+.amber .stone{width:88px;border-radius:14px;margin-bottom:20px}
+.amber p,.amber dd{color:#e8d8c6}
+.amber p{margin-top:16px}
+.amber .sub{color:var(--gold);font-weight:900;margin:0 0 6px}
+dl{margin-top:26px;display:grid;gap:16px}
+dt{font-weight:900;color:var(--gold)}
+dd{max-width:56ch}
+.facts ul{columns:2;column-gap:60px;margin-top:26px;padding-left:20px;color:var(--soft)}
+.facts li{break-inside:avoid;margin-bottom:10px}
+.facts .stores{margin-top:34px}
+footer{background:var(--dark);padding-block:40px;font-size:16px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:16px}
+footer nav a{padding:10px 0}
+@media(max-width:820px){
+.hero .in,.amber .in{grid-template-columns:minmax(0,1fr)}
+.hero .text{padding-bottom:0}
+.pair{height:min(110vw,560px);max-width:520px}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 18px}
+.amber .copy{order:-1}
+.amber .duo{max-width:520px}
+.facts ul{columns:1}
+}
+</style>
 </head>
 <body>
-<div class="container p-4" style="max-width: 1000px">
-    <div class="bg-light p-4 rounded text-center">
-        <img src="icon.png" alt="" width="64" height="64">
-        <h1 class="mt-2">Progress Knight: Remastered</h1>
-        <p>
-            Progress Knight is a incremental game set in a fantasy/medieval world where you choose your career path, gain skills, and make decisions that shape your ultimate destiny.
-        </p>
-        <img src="playstore_1024x500.png" alt="" style="width: 100%">
-        <div class="col mt-4">
-            <a href="https://apps.apple.com/fr/app/progress-knight-remastered/id6450839683"><img src="appstore.webp" alt="App store download" width="200"></a>
-            <a href="https://play.google.com/store/apps/details?id=com.doelia.pkhd"><img src="googleplay.webp" alt="Google play download" width="200"></a>
-        </div>
-        <p class="text-center text-gray small mt-3">
-            <a href="privacy.html">Privacy Policy</a> - <a href="terms.html">Terms of Service</a> - <a href="support.html">Support</a> - <a href="newsletter.html">Newsletter</a>
-        </p>
-
-    </div>
+<main>
+<section class="hero"><div class="in">
+<div class="text">
+<img class="icon" src="img/icon.webp" alt="" width="76" height="76">
+<h1>Progress Knight: Remastered</h1>
+<p>An incremental game about living a whole life in a medieval fantasy world. Pick a job, learn skills, grow old, then start again a little stronger.</p>
+<a class="new" href="#amber-age"><img src="img/amber.webp" alt="" width="56" height="56"><span><b>New: The Amber Age</b>The first expansion is out, and it's included.</span></a>
+<div class="stores">
+<a href="https://apps.apple.com/app/id6450839683"><img src="appstore.webp" alt="Download on the App Store"></a>
+<a href="https://play.google.com/store/apps/details?id=com.doelia.pkhd"><img src="googleplay.webp" alt="Get it on Google Play"></a>
 </div>
+</div>
+<div class="pair">
+<img class="shot" src="img/jobs.webp" alt="Job screen: common jobs, military and the Arcane Association" width="640" height="1310">
+<img class="shot" src="img/amber-explore.webp" alt="Exploration screen from The Amber Age expansion" width="640" height="1310">
+</div>
+</div></section>
+
+<section class="base"><div class="in">
+<h2>You start as a beggar</h2>
+<p>Everything after that is up to you, and to how many lives you're willing to spend on it.</p>
+<ul class="steps">
+<li><img class="shot" loading="lazy" src="img/jobs.webp" alt="" width="640" height="1310"><h3>Work</h3><p>Farm, fish, join the army or study magic at the Arcane Association.</p></li>
+<li><img class="shot" loading="lazy" src="img/skills.webp" alt="" width="640" height="1310"><h3>Learn</h3><p>Skills raise your pay, your XP and your happiness, and lower your bills.</p></li>
+<li><img class="shot" loading="lazy" src="img/shop.webp" alt="" width="640" height="1310"><h3>Settle down</h3><p>Go from a campfire to a tent, then a home of your own, if you can afford it.</p></li>
+<li><img class="shot" loading="lazy" src="img/path.webp" alt="" width="640" height="1310"><h3>Be reborn</h3><p>Keep XP bonuses from past lives. One day, the amulet asks you to choose: darkness or light.</p></li>
+</ul>
+</div></section>
+
+<section class="amber" id="amber-age"><div class="in">
+<div class="duo">
+<img class="shot" loading="lazy" src="img/amber-explore.webp" alt="Exploration screen: dispatch an expedition towards the Silent Barrows" width="640" height="1310">
+<img class="shot" loading="lazy" src="img/amber-jobs.webp" alt="Job screen in The Amber Age: the Frontier and Education" width="640" height="1310">
+</div>
+<div class="copy">
+<img class="stone" src="img/amber.webp" alt="" width="88" height="88">
+<p class="sub">New expansion, included in the game</p>
+<h2>The Amber Age</h2>
+<p>It picks up where the original story ends. A new realm opens, and your save carries on.</p>
+<dl>
+<div><dt>The Frontier</dt><dd>Send expeditions into the unknown and decide when to call them back. The longer they're out, the more dangerous the road.</dd></div>
+<div><dt>Education</dt><dd>Become a tutor and train pupils.</dd></div>
+<div><dt>Generations</dt><dd>Choose an apprentice and hand down what you've learned.</dd></div>
+<div><dt>Companions</dt><dd>Recruit travelers who walk the road with you.</dd></div>
+</dl>
+</div>
+</div></section>
+
+<section class="facts"><div class="in">
+<h2>Good to know</h2>
+<ul>
+<li>Fully playable offline, no pay-to-win</li>
+<li>Your character keeps progressing while you're away</li>
+<li>Ads are optional, and one purchase removes them</li>
+<li>Cloud backup, plus save export and import</li>
+<li>Available in 13 languages</li>
+<li>On iOS and Android</li>
+</ul>
+<div class="stores">
+<a href="https://apps.apple.com/app/id6450839683"><img src="appstore.webp" alt="Download on the App Store"></a>
+<a href="https://play.google.com/store/apps/details?id=com.doelia.pkhd"><img src="googleplay.webp" alt="Get it on Google Play"></a>
+</div>
+</div></section>
+</main>
+
+<footer><div class="in">
+<p>Made by a solo developer, based on the original open-source Progress Knight by ihtasham42.</p>
+<nav><a href="support.html">Support</a><a href="newsletter.html">Newsletter</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+</div></footer>
 </body>
 </html>
