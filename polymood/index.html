@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Polymood: Mood &amp; Life Tracker</title>
-    <meta name="description" content="Y voir plus clair, jour après jour. Un suivi d’humeur pour chaque partie de la vie.">
+    <meta name="description" content="Quand ça ne va pas, tout ne va pas mal. Polymood sépare les choses, et garde une trace des bons côtés comme des mauvais.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www2.stephanewouters.fr/polymood/">
     <meta property="og:title" content="Polymood: Mood &amp; Life Tracker">
-    <meta property="og:description" content="Y voir plus clair, jour après jour. Un suivi d’humeur pour chaque partie de la vie.">
+    <meta property="og:description" content="Quand ça ne va pas, tout ne va pas mal. Polymood sépare les choses, et garde une trace des bons côtés comme des mauvais.">
     <meta property="og:image" content="https://www2.stephanewouters.fr/polymood/paysage.jpg">
     <link rel="canonical" href="https://www2.stephanewouters.fr/polymood/">
     <link rel="icon" type="image/png" href="favicon.png?v=1">
@@ -21,12 +21,15 @@
         main { position: relative; overflow: hidden; padding: 56px 20px 34px; background: #f6ecd9 url(paysage.jpg) center bottom / max(100%, 1180px) auto no-repeat; }
         main::before { content: ""; position: absolute; inset: 0 0 auto; height: 420px; background: linear-gradient(#f6ecd9 40%, #f6ecd900); }
         main > * { position: relative; }
-        h1 { font: 600 64px/1.05 Fraunces, ui-serif, Georgia, serif; letter-spacing: -.02em; margin: 18px 0 6px; }
+        h1 { font: 600 64px/1.05 Fraunces, ui-serif, Georgia, serif; letter-spacing: -.02em; margin: 18px 0 14px; }
         p { text-wrap: balance; }
         .icon { width: 84px; height: 84px; border-radius: 19px; box-shadow: 0 8px 22px #2b241f2e; }
-        .kind { font-weight: 600; margin: 0 0 24px; color: #6b5c50; }
         .tagline { font: italic 500 32px/1.2 Fraunces, ui-serif, Georgia, serif; color: #8c4526; margin: 0 0 28px; }
-        .store { display: inline-block; padding: 14px 28px; text-decoration: none; border-radius: 999px; background: #2b241f; color: #fff; font-weight: 600; font-size: 17px; }
+        .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+        .store { display: flex; align-items: center; justify-content: center; gap: 12px; min-width: 190px; padding: 10px 26px 10px 20px; text-align: left; text-decoration: none; border-radius: 999px; background: #2b241f; color: #fff; font-weight: 600; font-size: 18px; line-height: 1.2; }
+        .store[hidden] { display: none; }
+        .store svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .store small { display: block; font-size: 13px; font-weight: 400; opacity: .8; }
         .slider { --w: 300px; margin: 40px -20px 0; outline-offset: -4px; }
         .stage { position: relative; width: calc(var(--w) * 3.1); height: calc(var(--w) * 2.3); left: 50%; translate: -50% 0; }
         .slides { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
@@ -66,6 +69,8 @@
             .faces .g1, .faces .g2, .faces .g5 { display: none; }
             .captions strong { font-size: 24px; }
             .controls { gap: 6px; }
+            .stores { gap: 10px; }
+            .store { min-width: 0; flex: 0 1 165px; padding: 10px 16px 10px 12px; gap: 8px; font-size: 16px; }
         }
     </style>
 </head>
@@ -73,20 +78,19 @@
 <main>
     <img class="icon" src="icon.png?v=3" alt="">
     <h1>Polymood</h1>
-    <p class="kind">Mood &amp; Life Tracker</p>
-    <p class="tagline">Y voir plus clair, jour après jour</p>
-    <a class="store" href="https://apps.apple.com/fr/app/id6850343676">Télécharger dans l’App Store</a>
+    <p class="tagline">Journal d’humeur par domaine</p>
+    <div class="stores">
+        <a class="store" href="https://apps.apple.com/fr/app/id6850343676"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.5 5.5h3"/></svg><span><small>iPhone</small>App Store</span></a>
+        <a class="store" hidden href="https://play.google.com/store/apps/details?id=fr.doelia.polymood"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0zM7 9.6 5.2 6.8M17 9.6l1.8-2.8M9 13.5v.4M15 13.5v.4"/></svg><span><small>Android</small>Google Play</span></a>
+    </div>
     <div class="slider" role="group" tabindex="0" aria-label="Captures de l’app">
     <div class="stage">
     <ul class="slides">
-        <li class="phone"><img src="slides/1.jpg?v=190433a9" width="690" height="1525" draggable="false" alt="Une minute par jour suffit"></li>
-        <li class="phone"><img src="slides/2.jpg?v=190433a9" width="690" height="1525" draggable="false" alt="Quand ça ne va pas, tout ne va pas mal"></li>
-        <li class="phone"><img src="slides/3.jpg?v=190433a9" width="690" height="1525" draggable="false" alt="Noter ce qui compte vraiment"></li>
-        <li class="phone"><img src="slides/4.jpg?v=190433a9" width="690" height="1525" draggable="false" alt="Un domaine à la fois"></li>
-        <li class="phone"><img src="slides/5.jpg?v=190433a9" width="690" height="1525" draggable="false" alt="Ce qui va, ce qui coince"></li>
-        <li class="phone"><img src="slides/6.jpg?v=190433a9" width="690" height="1525" draggable="false" alt="Une courbe par domaine"></li>
-        <li class="phone"><img src="slides/8.jpg?v=190433a9" width="690" height="1525" draggable="false" alt="Sans compte, sans publicité"></li>
-        <li class="phone"><img src="slides/7.jpg?v=190433a9" width="690" height="1525" draggable="false" alt="Des journées à relire"></li>
+        <li class="phone"><img src="slides/1.jpg?v=6700c7d5" width="690" height="1500" draggable="false" alt="Une minute par jour suffit"></li>
+        <li class="phone"><img src="slides/3.jpg?v=6700c7d5" width="690" height="1500" draggable="false" alt="Quand ça ne va pas, tout ne va pas mal"></li>
+        <li class="phone"><img src="slides/6.jpg?v=6700c7d5" width="690" height="1500" draggable="false" alt="Noter ce qui compte vraiment"></li>
+        <li class="phone"><img src="slides/2.jpg?v=6700c7d5" width="690" height="1500" draggable="false" alt="Un domaine à la fois"></li>
+        <li class="phone"><img src="slides/4.jpg?v=6700c7d5" width="690" height="1500" draggable="false" alt="Des journées à relire"></li>
     </ul>
         <div class="faces" aria-hidden="true">
         <span class="g1" style="background:#DE7F6E"><svg viewBox="0 0 24 24"><path d="M6.2 8.6q1.6-.2 3.2-1.6M17.8 8.6q-1.6-.2-3.2-1.6M7.8 10.8v.4M16.2 10.8v.4"/><path d="M7.4 17.6q4.6-3.2 9.2 0"/></svg></span>
@@ -101,14 +105,11 @@
         <p><strong>Quand ça ne va pas, tout ne va pas mal</strong>Noter chaque partie de la vie, et retenir aussi ce qui va bien.</p>
         <p><strong>Noter ce qui compte vraiment</strong>Plus de 70 domaines, des amis au jardinage. Et d’autres à créer.</p>
         <p><strong>Un domaine à la fois</strong>Un niveau, et un mot si besoin.</p>
-        <p><strong>Ce qui va, ce qui coince</strong>La moyenne de chaque domaine, côte à côte.</p>
-        <p><strong>Une courbe par domaine</strong>Les périodes difficiles se repèrent vite.</p>
-        <p><strong>Sans compte, sans publicité</strong>Sur le téléphone, avec une copie chiffrée dans le cloud en option.</p>
         <p><strong>Des journées à relire</strong>Les niveaux et les notes, mois par mois.</p>
     </div>
     <div class="controls">
         <button class="arrow prev" type="button" aria-label="Capture précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="dots"><button type="button" aria-label="Capture 1"></button><button type="button" aria-label="Capture 2"></button><button type="button" aria-label="Capture 3"></button><button type="button" aria-label="Capture 4"></button><button type="button" aria-label="Capture 5"></button><button type="button" aria-label="Capture 6"></button><button type="button" aria-label="Capture 7"></button><button type="button" aria-label="Capture 8"></button></div>
+        <div class="dots"><button type="button" aria-label="Capture 1"></button><button type="button" aria-label="Capture 2"></button><button type="button" aria-label="Capture 3"></button><button type="button" aria-label="Capture 4"></button><button type="button" aria-label="Capture 5"></button></div>
         <button class="arrow next" type="button" aria-label="Capture suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     </div>
